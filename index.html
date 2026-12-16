@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайний Санта Тостероні</title>
+<meta name="claude:search" content="Командне жеребкування «Тайний Санта» для колективу. Організатор вводить імена учасників, бюджет і дату, натискає «Розподілити» й отримує персональне посилання для кожного. Учасник, відкривши своє посилання, бачить лише ім'я того, кому дарує. Темно-синій святковий дизайн із подарунковою коробкою, також відомий як Secret Santa чи жеребкування подарунків.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#031151;--rust:#AF5300;--sisal:#D4C9C0;--bg:light-dark(#F4F1EE,#0b0d1a);--card:light-dark(#fff,#151a33);--ink:light-dark(#282525,#ECE8E4);--mute:light-dark(#6b6460,#a9a3b5);--line:light-dark(#E6E6E6,#262c4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,Inter,sans-serif;line-height:1.08;margin:0;font-weight:700}
+button,input,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:12px;border:0;padding:0 18px;cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#F4F1EE;padding:36px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(32px,6vw,52px)}
+.hero p{color:var(--sisal);max-width:46ch;margin:14px 0 0}
+.brand{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:.02em;color:var(--sisal);font-size:14px;margin-bottom:18px}
+.gift{width:100%;max-width:340px;justify-self:center}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}.gift{max-width:200px;order:-1}}
+</style>
+<header class="hero" id="orgHero">
+  <div class="wrap">
+    <div>
+      <div class="brand">Тостероні</div>
+      <h1>Тайний Санта команди</h1>
+      <p>Впишіть учасників і натисніть «Розподілити». Кожен отримає своє посилання й побачить лише того, кому дарує. Пар не бачить ніхто, навіть організатор.</p>
+    </div>
+    <svg class="gift" viewBox="0 0 240 220" aria-hidden="true">
+      <ellipse cx="120" cy="206" rx="92" ry="9" fill="#000" opacity=".25"/>
+      <rect x="40" y="92" width="160" height="112" rx="8" fill="#AF5300"/>
+      <rect x="30" y="70" width="180" height="34" rx="8" fill="#c4650f"/>
+      <rect x="108" y="70" width="24" height="134" fill="#D4C9C0"/>
+      <rect x="40" y="104" width="160" height="8" fill="#000" opacity=".15"/>
+      <path d="M120 70 C86 22 46 40 70 64 C80 72 104 72 120 70Z" fill="none" stroke="#D4C9C0" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M120 70 C154 22 194 40 170 64 C160 72 136 72 120 70Z" fill="none" stroke="#D4C9C0" stroke-width="12" stroke-linejoin="round"/>
+      <circle cx="120" cy="70" r="11" fill="#E6E6E6"/>
+      <g fill="#E6E6E6" opacity=".8"><circle cx="22" cy="30" r="3"/><circle cx="214" cy="20" r="4"/><circle cx="196" cy="118" r="2.5"/><circle cx="16" cy="150" r="3"/><circle cx="60" cy="12" r="2"/></g>
+    </svg>
+  </div>
+</header>
+
+<style>
+main.org{padding:28px 0 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.panel h2{font-size:20px;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+label small{font-weight:400;color:var(--mute)}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.go{background:var(--rust);color:#fff;width:100%;margin-top:18px;font-size:17px}
+.go:hover{filter:brightness(1.08)}
+.err{color:#c1121f;font-size:14px;margin-top:10px;min-height:1em}
+.count{color:var(--mute);font-size:14px;margin-top:6px}
+.empty{color:var(--mute);border:2px dashed var(--line);border-radius:14px;padding:28px 18px;text-align:center}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.list b{font-size:16px}
+.list .btns{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.prim{background:var(--blue);color:#fff}
+:root[data-theme=dark] .prim{background:#2a3a8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .prim{background:#2a3a8f}}
+.done{background:#2f7d4f!important;color:#fff!important}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.redo{margin-top:14px}
+</style>
+<main class="org wrap" id="org">
+  <div class="grid">
+    <section class="panel">
+      <h2>Налаштування</h2>
+      <label for="names">Учасники <small>по одному в рядку</small></label>
+      <textarea id="names" rows="10">Ярослав
+Олексій
+Марина
+Оля
+Іра
+Інна
+Настя
+Юля
+Богдан
+Саша</textarea>
+      <div class="count" id="count"></div>
+      <div class="row2">
+        <div><label for="budget">Бюджет</label><input type="text" id="budget" value="до 700 грн"></div>
+        <div><label for="when">Коли обмін</label><input type="text" id="when" value="26 грудня, на корпоративі"></div>
+      </div>
+      <label for="excl">Хто кому не дарує <small>необов'язково, напр. «Ярослав - Олексій»</small></label>
+      <textarea id="excl" rows="2" placeholder="Ім'я - Ім'я"></textarea>
+      <button class="go" id="go">Розподілити</button>
+      <div class="err" id="err" role="alert"></div>
+    </section>
+    <section class="panel">
+      <h2>Посилання для розсилки</h2>
+      <div id="out"><div class="empty">Тут з'являться персональні посилання після жеребкування.</div></div>
+      <p class="note">Надішліть кожному лише його посилання в Telegram чи Viber. Не відкривайте чужі посилання, щоб не дізнатися пару.</p>
+    </section>
+  </div>
+</main>
+
+<style>
+.card{min-height:100vh;background:var(--blue);color:#F4F1EE;display:grid;place-items:center;padding:28px 18px}
+.card .in{max-width:520px;width:100%;text-align:center}
+.card .gift{max-width:220px;margin:0 auto 10px;display:block;transition:transform .5s}
+.card .open .gift{transform:translateY(-6px) rotate(-4deg)}
+.card .hi{color:var(--sisal);font-size:17px}
+.card h1{font-size:clamp(28px,7vw,44px);margin:6px 0 20px}
+.reveal{background:var(--rust);color:#fff;font-size:17px;padding:0 26px}
+.who{display:none;margin-top:8px}
+.open .who{display:block;animation:pop .5s ease-out}
+.open .reveal{display:none}
+.who .lbl{color:var(--sisal);font-size:15px}
+.who .name{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(34px,9vw,56px);line-height:1.05;margin:8px 0 22px;color:#fff}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;text-align:left}
+.facts div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
+.facts span{display:block;color:var(--sisal);font-size:13px}
+.facts b{font-size:16px}
+.small{color:var(--sisal);font-size:14px;margin-top:22px;opacity:.85}
+.wish{margin-top:10px;text-align:left;background:#F4F1EE;color:#282525;border-radius:14px;padding:14px 16px;border-left:6px solid var(--rust)}
+.wish span{display:block;font-size:13px;color:var(--rust);font-weight:600}
+.wish p{margin:4px 0 0;font-size:17px;white-space:pre-line}
+.wish.none p{color:#6b6460;font-size:15px}
+.bad h1{margin-bottom:8px}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+</style>
+<section class="card" id="card" hidden>
+  <div class="in" id="cardIn">
+    <svg class="gift" viewBox="0 0 240 220" aria-hidden="true">
+      <rect x="40" y="92" width="160" height="112" rx="8" fill="#AF5300"/>
+      <rect x="30" y="70" width="180" height="34" rx="8" fill="#c4650f"/>
+      <rect x="108" y="70" width="24" height="134" fill="#D4C9C0"/>
+      <path d="M120 70 C86 22 46 40 70 64 C80 72 104 72 120 70Z" fill="none" stroke="#D4C9C0" stroke-width="12"/>
+      <path d="M120 70 C154 22 194 40 170 64 C160 72 136 72 120 70Z" fill="none" stroke="#D4C9C0" stroke-width="12"/>
+      <circle cx="120" cy="70" r="11" fill="#E6E6E6"/>
+    </svg>
+    <div class="hi" id="hi"></div>
+    <h1>Ви — Тайний Санта</h1>
+    <button class="reveal" id="reveal">Дізнатися, кому дарую</button>
+    <div class="who">
+      <div class="lbl">Ваш подарунок для</div>
+      <div class="name" id="rName"></div>
+      <div class="facts">
+        <div><span>Бюджет</span><b id="rBudget"></b></div>
+        <div><span>Обмін</span><b id="rWhen"></b></div>
+      </div>
+      <div class="wish" id="wish"><span id="wishLbl">Побажання</span><p id="wishTxt">Завантажую…</p></div>
+      <div class="small">Тримайте в секреті до свята. Команда Тостероні</div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const BASE = '';
+const KEY = new TextEncoder().encode('tosteroni-santa-2026');
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function enc(parts){
+  const b = new TextEncoder().encode(parts.join('\u0001'));
+  let sum = 0, out = '';
+  b.forEach((x,i)=>{sum=(sum+x*(i+1))%256;const y=x^KEY[i%KEY.length]^((i*37)&255);out+=y.toString(16).padStart(2,'0')});
+  return 's-' + out + sum.toString(16).padStart(2,'0');
+}
+function dec(h){
+  if(!/^s-([0-9a-f]{2})+$/.test(h)) return null;
+  const hex = h.slice(2), n = hex.length/2 - 1, b = new Uint8Array(n);
+  let sum = 0;
+  for(let i=0;i<n;i++){const y=parseInt(hex.substr(i*2,2),16);b[i]=y^KEY[i%KEY.length]^((i*37)&255);sum=(sum+b[i]*(i+1))%256}
+  if(sum!==parseInt(hex.slice(-2),16)) return null;
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(b).split('\u0001')}catch(e){return null}
+}
+const norm = s => s.trim().toLowerCase().replace(/\s+/g,' ');
+const getNames = () => $('names').value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function updCount(){const n=getNames().length;$('count').textContent=n+' '+(n%10===1&&n%100!==11?'учасник':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'учасники':'учасників')}
+
+function draw(){
+  $('err').textContent='';
+  const names = getNames();
+  if(names.length<3){$('err').textContent='Потрібно щонайменше 3 учасники.';return}
+  const seen=new Set();
+  for(const n of names){if(seen.has(norm(n))){$('err').textContent='Ім\'я «'+n+'» повторюється. Додайте прізвище чи ініціал.';return}seen.add(norm(n))}
+  const ex=new Set();
+  for(const line of $('excl').value.split('\n')){
+    const p=line.split(/\s[-–—]\s|[-–—]|↔/).map(norm).filter(Boolean);
+    if(p.length===2){ex.add(p[0]+'|'+p[1]);ex.add(p[1]+'|'+p[0])}
+  }
+  let order=null;
+  for(let t=0;t<5000&&!order;t++){
+    const o=shuffle(names.slice());
+    if(o.every((g,i)=>!ex.has(norm(g)+'|'+norm(o[(i+1)%o.length])))) order=o;
+  }
+  if(!order){$('err').textContent='З такими виключеннями розподілити не вийшло. Приберіть частину виключень.';return}
+  const b=$('budget').value.trim(), w=$('when').value.trim();
+  const pairs=order.map((g,i)=>({g,h:enc([g,order[(i+1)%order.length],b,w])}));
+  pairs.sort((x,y)=>names.indexOf(x.g)-names.indexOf(y.g));
+  store.set('santa-draw',JSON.stringify(pairs));
+  render(pairs);
+}
+
+const base = () => (BASE || location.href.split('#')[0]);
+const esc = s => s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let current=[];
+function render(pairs){
+  current=pairs;
+  if(!pairs||!pairs.length){$('out').innerHTML='<div class="empty">Тут з\'являться персональні посилання після жеребкування.</div>';return}
+  $('out').innerHTML='<ul class="list">'+pairs.map((p,i)=>
+    '<li><b>'+esc(p.g)+'</b><span class="btns"><button class="ghost" data-a="link" data-i="'+i+'">Посилання</button><button class="prim" data-a="msg" data-i="'+i+'">Повідомлення</button></span></li>'
+  ).join('')+'</ul><button class="ghost redo" id="redo">Перерозподілити</button>';
+}
+function msg(p){return 'Привіт, '+p.g+'! 🎅 Тайний Санта Тостероні: відкрий своє посилання й дізнайся, кому даруєш подарунок. Нікому не показуй!\n'+base()+'#'+p.h}
+async function copy(text,btn){
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(text);btn.textContent='Скопійовано';btn.classList.add('done')}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+    ta.remove();btn.textContent=ok?'Скопійовано':'Не вдалося';if(ok)btn.classList.add('done');
+  }
+  setTimeout(()=>{btn.textContent=old;btn.classList.remove('done')},1800);
+}
+let redoArmed=false;
+$('out').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='redo'){
+    if(!redoArmed){redoArmed=true;b.textContent='Точно? Старі посилання стануть неактуальні. Натисніть ще раз';setTimeout(()=>{redoArmed=false;if(b.isConnected)b.textContent='Перерозподілити'},4000);return}
+    redoArmed=false;draw();return;
+  }
+  const p=current[+b.dataset.i];if(!p)return;
+  copy(b.dataset.a==='link'?base()+'#'+p.h:msg(p),b);
+});
+$('go').addEventListener('click',()=>{
+  if(current.length&&$('go').dataset.armed!=='1'){$('go').dataset.armed='1';$('go').textContent='Жеребкування вже є. Натисніть ще раз, щоб зробити нове';setTimeout(()=>{$('go').dataset.armed='';$('go').textContent='Розподілити'},4000);return}
+  $('go').dataset.armed='';$('go').textContent='Розподілити';draw();
+});
+$('names').addEventListener('input',updCount);
+
+$('reveal').addEventListener('click',()=>$('cardIn').classList.add('open'));
+
+function route(){
+  const h=location.hash.slice(1);
+  const isCard=h.startsWith('s-');
+  $('orgHero').hidden=isCard;$('org').hidden=isCard;$('card').hidden=!isCard;
+  if(!isCard)return;
+  const d=dec(h);$('cardIn').classList.remove('open');
+  if(!d||d.length<4){
+    $('hi').textContent='';$('cardIn').classList.add('bad');
+    $('cardIn').querySelector('h1').textContent='Посилання пошкоджене';
+    $('reveal').hidden=true;
+    const p=document.createElement('p');p.className='small';p.textContent='Попросіть організатора надіслати посилання ще раз.';
+    if(!$('cardIn').querySelector('.bad-p')){p.classList.add('bad-p');$('cardIn').appendChild(p)}
+    return;
+  }
+  $('hi').textContent=d[0]+', привіт!';
+  $('rName').textContent=d[1];$('rBudget').textContent=d[2]||'—';$('rWhen').textContent=d[3]||'—';
+  loadWish(d[1]);
+}
+async function loadWish(name){
+  const box=$('wish');box.classList.remove('none');
+  $('wishLbl').textContent='Побажання від '+name;$('wishTxt').textContent='Завантажую…';
+  let text='';
+  try{const r=await fetch('wishes.txt',{cache:'no-store'});if(r.ok)text=await r.text()}catch(e){}
+  let wish='';
+  for(const line of text.split('\n')){
+    let i=line.indexOf(':'),w=1;
+    if(i<1){const m=line.match(/\s[—–-]\s/);if(!m)continue;i=m.index;w=m[0].length}
+    if(norm(line.slice(0,i))===norm(name)){wish=line.slice(i+w).trim();break}
+  }
+  if(wish){$('wishTxt').textContent=wish}
+  else{box.classList.add('none');$('wishTxt').textContent='Побажань поки немає. Загляньте сюди ближче до свята, або даруйте на свій смак.'}
+}
+updCount();
+try{const s=JSON.parse(store.get('santa-draw')||'null');if(Array.isArray(s))render(s)}catch(e){}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
